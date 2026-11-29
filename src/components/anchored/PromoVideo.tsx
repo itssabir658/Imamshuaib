@@ -43,14 +43,21 @@ export function PromoVideo() {
         <div className="grid items-center gap-14 lg:grid-cols-[29rem_minmax(0,1fr)] lg:gap-24">
           <div className="flex flex-col items-center lg:items-start">
             {video ? (
-              <PromoPlayer
-                src={video.src}
-                width={video.width}
-                height={video.height}
-                duration={video.duration}
-                poster={video.poster}
-                captions={video.captions}
-              />
+              <>
+                <PromoPlayer
+                  src={video.src}
+                  width={video.width}
+                  height={video.height}
+                  duration={video.duration}
+                  poster={video.poster}
+                  captions={video.captions}
+                />
+                {video.note ? (
+                  <p className="mt-5 w-full max-w-[29rem] font-sans text-sm/relaxed text-sand-300">
+                    {video.note}
+                  </p>
+                ) : null}
+              </>
             ) : (
               <div className="flex aspect-[9/16] w-full max-w-[29rem] flex-col items-center justify-center gap-5 rounded-[2px] bg-charcoal-800 px-6 text-center ring-1 ring-sand-500/40">
                 <PlayGlyph />

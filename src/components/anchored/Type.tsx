@@ -109,7 +109,7 @@ export function Rule({
  *
  * This was an "X of 10 seats remaining" counter. It came out on 11 October at
  * Imam Shuaib's request: nothing was wired to it, so it was a number that
- * could only ever drift out of date, and a stale count on a ten-seat retreat
+ * could only ever drift out of date, and a stale count on a small retreat
  * is worse than none.
  *
  * It then spent a day set the way the counter had been — 11px, uppercase,
@@ -122,10 +122,10 @@ export function Rule({
  * height, and the marks moved onto their own line above with space under them
  * rather than sharing a row the text was going to outgrow.
  *
- * The ten marks are literal rather than a gauge — ten marks for ten seats,
+ * The marks are literal rather than a gauge — one mark per seat,
  * all identical, so nothing in them can be read as an availability reading.
  * They are aria-hidden; the sentence carries the fact, since a screen reader
- * hearing "diamond" ten times gets less information, not more.
+ * hearing "diamond" over and over gets less information, not more.
  */
 export function SeatsLine({
   tone = "ink",
@@ -174,7 +174,7 @@ export function SeatsLine({
 /**
  * The one button shape on the page: square-cornered, letterspaced caps.
  *
- * The rest of the site uses pills. This page is a printed invitation to ten
+ * The rest of the site uses pills. This page is a printed invitation to six
  * men, not a product surface, and the squared edge is most of what carries
  * that difference.
  *

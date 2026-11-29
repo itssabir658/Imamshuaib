@@ -48,11 +48,11 @@ export const anchored = {
    * The original brief asked for an "X seats remaining" field for Imam Shuaib
    * to keep current. It was removed on 11 October at his request: nothing was
    * wired to it, so it was a number that could only ever go stale, and a
-   * stale count on a ten-seat retreat is worse than no count. This states the
+   * stale count on a small retreat is worse than no count. This states the
    * scale and how a seat is actually secured, both of which stay true.
    */
-  seatsTotal: 10,
-  seatsLine: "Ten seats. Confirmed personally by Imam Shuaib.",
+  seatsTotal: 6,
+  seatsLine: "Six seats. Confirmed personally by Imam Shuaib.",
 
   /**
    * The promo. "Goes directly under the hero section", per the brief.
@@ -99,6 +99,14 @@ export const anchored = {
      * having eventually; not a gap today.
      */
     captions: null,
+    /**
+     * Shown directly under the player, above the first pull quote — 29
+     * November. The promo was shot in August in front of the horse track on
+     * the property; the horses have since moved for the winter, and the
+     * video cannot be re-recorded, so this keeps it from overstating what is
+     * on site.
+     */
+    note: "Filmed in summer. Due to winter, the horseback riding and archery now take place at a nearby equestrian centre, a 15 minute drive from the cottage.",
   } as {
     src: string;
     width: number;
@@ -106,6 +114,7 @@ export const anchored = {
     duration: number;
     poster: string | null;
     captions: string | null;
+    note?: string;
   } | null,
 
   /**
@@ -123,7 +132,7 @@ export const anchored = {
     headline: "Anchored",
     sub: "A Men's Retreat",
     line: "For the man who has been strong for everyone else.",
-    scale: "Ten men. Two nights. One table.",
+    scale: "Six men. Two nights. One table.",
     cta: "Reserve your seat",
     /**
      * Was "10 seats only. $250 deposit secures your place." The "10 seats
@@ -191,10 +200,10 @@ export const anchored = {
 
   /** SECTION 4 — the land. */
   property: [
-    "Horseback riding on the land, both days.",
-    "Archery. The Prophet (ﷺ) said strength is in shooting.",
+    "Horseback riding and archery at a nearby equestrian centre, a 15 minute drive from the cottage.",
+    "The Prophet (ﷺ) said strength is in shooting.",
     "Bonfire, where the real conversations happen.",
-    "Hot tub, for after the trail.",
+    "Hot tub, for the end of the day.",
     "Fully catered. Every meal, properly done.",
   ],
 
@@ -295,7 +304,7 @@ export const anchored = {
         "Fajr in jama'ah and morning adhkar",
         "Breakfast",
         "Session: Surah Al-Fatiha, up close",
-        "Horseback riding and archery",
+        "Drive out for horseback riding and archery",
         "Dhuhr, lunch, rest",
         "Session: The servants of the Most Merciful",
         "Asr",
@@ -373,7 +382,7 @@ export const anchored = {
     },
     {
       q: "How far is the drive?",
-      a: "The property is in Waterdown. Full directions on confirmation. Plan to leave right after Jumu'ah.",
+      a: "The property is in Waterdown. Full directions on confirmation. Plan to leave right after Jumu'ah. Horseback riding and archery are at an equestrian centre about 15 minutes from the cottage. We drive out together on the Saturday.",
     },
     {
       q: "I have never ridden a horse.",
@@ -391,7 +400,7 @@ export const anchored = {
 
   /** SECTION 10 */
   close: {
-    line: "Ten seats. One weekend. December 11.",
+    line: "Six seats. One weekend. December 11.",
     cta: "Reserve your seat",
   },
 

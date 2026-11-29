@@ -27,7 +27,7 @@ const REGISTRATION = {
     metaTitle: "Anchored Registration",
     eyebrow: "Anchored",
     title: "Let’s get you a seat!",
-    lead: "Ten seats, each one confirmed personally. Tell Imam Shuaib a little about yourself and he will be in touch within 24 hours.",
+    lead: "Six seats, each one confirmed personally. Tell Imam Shuaib a little about yourself and he will be in touch within 24 hours.",
     metaSuffix: ` ${anchored.dates}, ${anchored.shortPlace}.`,
   },
   [AL_AQSA_TOPIC]: {
