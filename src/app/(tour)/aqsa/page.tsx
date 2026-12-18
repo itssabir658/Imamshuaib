@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   // tab and Google will rewrite it in results. Flagged; swap to `tour.dates` for the short form if he would rather.
   title: `${tour.name} — ${tour.datesFull}`,
   description: tour.hero.standfirst,
-  alternates: { canonical: "/al-aqsa" },
+  alternates: { canonical: "/aqsa" },
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${tour.name} — with Imam Shuaib`,
     description: tour.hero.standfirst,
-    url: `${site.url}/al-aqsa`,
+    url: `${site.url}/aqsa`,
     locale: "en_US",
   },
   twitter: {

@@ -11,7 +11,7 @@ import { site } from "./site";
  * seats line look cluttered, so the two clauses are split for display and
  * rejoined for the title. Nothing is reworded.
  */
-const TOUR_DATES_PLAIN = "March 27 to April 7, 2027";
+const TOUR_DATES_PLAIN = "March 13 to 20, 2027";
 const TOUR_DATES = `Tentative: ${TOUR_DATES_PLAIN}`;
 const TOUR_EXTENSION =
   "Possible Three Cities extension: Al-Aqsa, Madinah and Makkah";

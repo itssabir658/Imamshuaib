@@ -540,7 +540,7 @@ separately.
 | `/services/[slug]` | One page per program, prerendered from `services` |
 | `/donate` | Impact, the donation form, giving FAQ |
 | `/contact` | Contact form, direct details, what to do in a crisis |
-| `/al-aqsa` | The Al-Aqsa tour — a standalone landing page, outside the site chrome |
+| `/aqsa` | The Al-Aqsa tour — a standalone landing page, outside the site chrome. `/al-aqsa` redirects here |
 | `/anchored` | Anchored — the men's retreat, 6–8 Nov 2026. Also standalone |
 | `/privacy`, `/terms` | Legal scaffolds |
 | `/sitemap.xml`, `/robots.txt` | Generated from the content modules |

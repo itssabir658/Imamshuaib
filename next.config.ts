@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // The tour page moved from /al-aqsa to /aqsa on 18 December. The old
+      // address was already shared on WhatsApp, so it keeps working.
+      { source: "/al-aqsa", destination: "/aqsa", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
