@@ -1,14 +1,9 @@
 import type { LegalSection } from "@/lib/types";
+import { bio } from "./site";
 
 /**
- * ⚠️ The biography below is built ONLY from what the existing site already
- * claims: that Imam Shuaib is an educator and community leader, born in India,
- * raised in Nigeria, educated in America. No degrees, institutions, teachers,
- * dates or titles have been invented, because inventing credentials for a
- * scholar is the single most damaging thing a website can do to him.
- *
- * Every gap that needs a real answer is marked. Fill them in from his own
- * account, not from a guess.
+ * The biography section is Imam Shuaib's own text (19 December), held once as
+ * `bio` in site.ts. The other sections describe how he teaches.
  */
 export const about = {
   eyebrow: "About",
@@ -19,11 +14,14 @@ export const about = {
     attribution: "Imam Shuaib",
   },
   sections: [
+    // Imam Shuaib's bio, 19 December — replaced "Three countries, one
+    // vocation" at his request.
     {
-      heading: "Three countries, one vocation",
+      heading: bio.lead,
       body: [
-        "Born in India, raised in Nigeria, and educated in America, Imam Shuaib has spent his life among Muslims who look nothing like each other and worry about exactly the same things. That range is the reason his teaching travels: the questions a student brings in Lagos and the ones brought in Chicago turn out to be the same question wearing different clothes.",
-        "It is also why he refuses the two easy registers — the academic lecture that impresses nobody it was meant to help, and the motivational talk that leaves you with a feeling and no next step.",
+        bio.sentences.slice(0, 2).join(" "),
+        bio.sentences.slice(2, 3).join(" "),
+        bio.sentences.slice(3).join(" "),
       ],
     },
     {
@@ -40,14 +38,6 @@ export const about = {
         "That work is quieter and it does not fill a hall, but it is the part he would keep if he had to choose.",
       ],
     },
-  ],
-  /** Things a real bio needs that nobody has supplied yet. */
-  gaps: [
-    "Where he studied, with whom, and in what discipline",
-    "Any ijazah, degree or formal authorisation to teach",
-    "Current masjid, institution or community affiliation",
-    "Languages spoken, and which he teaches in",
-    "How long he has been teaching — the '15+ years' on the home page is a placeholder",
   ],
 } as const;
 

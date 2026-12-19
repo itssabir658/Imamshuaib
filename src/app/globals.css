@@ -87,20 +87,20 @@
   /* Named for its role, not its family — there is no serif in the system any
      more. Renaming also deletes Tailwind's `font-serif` utility override, so
      every call site had to move to `font-display` in the same change. */
-  --font-display: var(--font-gilroy), ui-sans-serif, system-ui, "Segoe UI",
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, "Segoe UI",
     Arial, sans-serif;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
   /* Fluid display scale: clamp(min, preferred, max). Tracking is tighter than
-     a serif would want — Gilroy's circular bowls leave more optical space
+     a serif would want — Figtree's round bowls leave more optical space
      between letters than modulated stems do, so the same nominal value reads
      looser. */
   --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.03em;
   /* One step above display, for a landing page whose headline IS the page.
-     Gilroy needs the tracking pulled in hard at this size — its circular
+     Figtree needs the tracking pulled in hard at this size — its circular
      bowls leave more optical space than a modulated face does, and at 100px
      the default reads as a gap between every letter. */
   --text-mega: clamp(3rem, 1.8rem + 5.6vw, 6.5rem);
@@ -126,7 +126,7 @@
 
   /* The Al-Aqsa landing page briefly had a serif display face and a type
      scale of its own. Both are gone at the owner's request: it is set in
-     Gilroy and Montserrat like every other route, on this one scale. Worth
+     Figtree and Montserrat like every other route, on this one scale. Worth
      keeping in mind if a second scale is ever proposed again — two scales
      mean every future heading decision has to be made twice. */
 

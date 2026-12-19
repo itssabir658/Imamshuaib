@@ -13,7 +13,7 @@ import { Container } from "@/components/ui/Container";
  * the right dictionary instead of spelling it out of the English one — WCAG
  * 3.1.2, the same reason Honorific.tsx exists for the ﷺ ligature — and
  * dir="rtl" so the glyphs order correctly inside a left-to-right line.
- * Neither Gilroy nor Montserrat has these glyphs, so they fall through to the
+ * Neither Figtree nor Montserrat has these glyphs, so they fall through to the
  * system Arabic face, which sets noticeably small against the Latin around
  * it; the nudge up in size is what keeps the line looking level.
  *

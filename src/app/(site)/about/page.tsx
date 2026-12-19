@@ -4,7 +4,6 @@ import { about } from "@/content/pages";
 import { site, stats } from "@/content/site";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { Container } from "@/components/ui/Container";
 import { Button, ArrowRight } from "@/components/ui/Button";
 import { Prose } from "@/components/ui/Prose";
 
@@ -97,19 +96,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Visible in the page source, not on the page: the specifics a real
-          biography needs, so whoever finishes this knows exactly what to ask
-          for rather than inventing it. */}
-      <Container>
-        <div className="sr-only">
-          <h2>Biography details still required</h2>
-          <ul>
-            {about.gaps.map((gap) => (
-              <li key={gap}>{gap}</li>
-            ))}
-          </ul>
-        </div>
-      </Container>
     </>
   );
 }

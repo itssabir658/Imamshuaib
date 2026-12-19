@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { bio, bioText, site } from "./site";
 
 /**
  * /umrah — the free 'Umrah guide. Wording is Imam Shuaib's, 19 December,
@@ -62,8 +62,8 @@ export const umrah = {
 
   about: {
     title: "About Imam Shuaib",
-    lead: "Engineer. Scholar. Imam.",
-    bio: "Shuaib Mansoori studied the classical sciences of Islam one-on-one under senior scholars, and earned his Associate\u2019s Degree in Islamic Studies at AlMaghrib Institute. Over 16 years of service have made him a trusted voice for families, professionals and young men alike. A former Utility Asset Management Consultant, he coaches Muslim men in faith and leadership, and leads journeys to Umrah and Masjid Al-Aqsa. He founded Guidance for Generations (G4G) to support scholars across the West, many of whom are forced by financial strain to leave their positions. When they can stay, communities get to keep their guides. His gift is connection: every khutbah, class and retreat becomes a conversation that transforms lives.",
+    lead: bio.lead,
+    bio: bioText,
   },
 
   aqsa: {

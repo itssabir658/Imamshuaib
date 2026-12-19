@@ -374,10 +374,28 @@ export const partners = [
 export const stats = [
   // Confirmed by Imam Shuaib on 11 October; the rest below are still invented.
   { value: "16", label: "Years of community work" },
-  { value: "3", label: "Continents called home" },
+  { value: "3", label: "Languages spoken" },
   { value: "1,200+", label: "Students guided" },
   { value: "100%", label: "Of gifts fund classes" },
 ];
+
+/**
+ * Imam Shuaib's own bio, 19 December, verbatim. One copy, used by /about, the
+ * home page teaser (first two sentences) and /umrah.
+ */
+export const bio = {
+  lead: "Engineer. Scholar. Imam.",
+  sentences: [
+    "Shuaib Mansoori studied the classical sciences of Islam one-on-one under senior scholars, and earned his Associate\u2019s Degree in Islamic Studies at AlMaghrib Institute.",
+    "Over 16 years of service have made him a trusted voice for families, professionals and young men alike.",
+    "A former Utility Asset Management Consultant, he coaches Muslim men in faith and leadership, and leads journeys to Umrah and Masjid Al-Aqsa.",
+    "He founded Guidance for Generations (G4G) to support scholars across the West, many of whom are forced by financial strain to leave their positions.",
+    "When they can stay, communities get to keep their guides.",
+    "His gift is connection: every khutbah, class and retreat becomes a conversation that transforms lives.",
+  ],
+} as const;
+
+export const bioText = bio.sentences.join(" ");
 
 export function getService(slug: string) {
   return services.find((s) => s.id === slug);

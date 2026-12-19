@@ -1,34 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
-import localFont from "next/font/local";
+import { Figtree, Montserrat } from "next/font/google";
 import { site } from "@/content/site";
 import { GlassFilters } from "@/components/ui/GlassFilters";
 import "./globals.css";
 
 /**
- * Display and headings — Gilroy (commercial, Fontfabric; licensed by the site
- * owner). Self-hosted from ./fonts as latin-subset WOFF2 (~23 KB a cut, down
- * from ~135 KB per raw TTF), with the OpenType feature set retained because the
- * stat figures use `tnum`.
+ * Display and headings — Figtree (SIL Open Font License 1.1), served by
+ * next/font/google so nothing is committed. It replaced Gilroy on 19 December
+ * for licensing; see FONTS.md.
  *
- * Only the weights the pages actually render are shipped, and that list is a
- * hard contract: `font-synthesis-weight: none` in globals.css means a weight
- * with no matching file silently renders in the nearest one that IS loaded
- * rather than failing visibly. Adding a heading weight means adding a `src`
- * entry in the same commit.
- *   500 — the two pull-quotes
+ * Only the weights the pages render: `font-synthesis-weight: none` in
+ * globals.css means a missing weight silently renders in the nearest loaded
+ * one rather than failing visibly.
+ *   500 — the pull-quotes
  *   700 — every heading, the stat figures, and the mobile nav
  */
-const gilroy = localFont({
-  src: [
-    { path: "./fonts/Gilroy-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/Gilroy-Bold.woff2", weight: "700", style: "normal" },
-  ],
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
-  variable: "--font-gilroy",
-  // Emits a size-adjusted Arial face so the swap does not shift layout.
-  adjustFontFallback: "Arial",
-  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
+  variable: "--font-figtree",
 });
 
 /**
@@ -129,7 +120,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${gilroy.variable} ${montserrat.variable}`}
+      className={`${figtree.variable} ${montserrat.variable}`}
     >
       <body>
         {/* SVG filter defs only, no visual output — safe at the root so both

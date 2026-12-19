@@ -12,7 +12,7 @@ const SAW = "ﷺ";
  *    script changes mid-sentence. Screen readers that carry an Arabic voice
  *    announce the full phrase; ones that do not at least know to hand it to
  *    the right dictionary rather than spelling it out of the English one.
- *  - Neither Gilroy nor Montserrat contains the glyph, so it falls through to
+ *  - Neither Figtree nor Montserrat contains the glyph, so it falls through to
  *    whatever Arabic face the system has — Segoe UI on Windows, Geeza Pro on
  *    Apple, Noto on Android. Those render it noticeably smaller than the
  *    surrounding Latin, so it gets a nudge up in size to sit level with it.

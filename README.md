@@ -78,11 +78,10 @@ marquee's edge fade and the mask-difference trick that draws the 1px rim.
 
 ### Type
 
-**Gilroy** for display and headings, **Montserrat** for everything else.
-
-Gilroy is commercial (Fontfabric) and not on Google Fonts, so it is self-hosted
-via `next/font/local` from `src/app/fonts/`. Montserrat comes from
-`next/font/google` as a single variable file covering 100–900.
+**Figtree** for display and headings, **Montserrat** for everything else.
+Both are SIL Open Font License and both come from `next/font/google`, so no
+font files are committed. Gilroy (commercial) was removed on 19 December; see
+[`FONTS.md`](FONTS.md).
 
 Sizes are fluid `clamp()` tokens, so nothing needs per-breakpoint overrides:
 `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-quote`, `text-lead`,
@@ -94,18 +93,18 @@ left behind would silently render Georgia rather than erroring.
 
 #### Hierarchy without a serif
 
-The previous pairing got its contrast from family — a serif over a sans. Gilroy
+The previous pairing got its contrast from family — a serif over a sans. Figtree
 and Montserrat are both geometric sans, so that channel is gone and the
 hierarchy is carried explicitly:
 
 | Role | Face and weight |
 | --- | --- |
-| h1 / h2 / h3, board tile titles, mobile nav | Gilroy **Bold 700** |
-| Stat figures | Gilroy Bold 700, `tabular-nums` |
-| Pull-quotes | Gilroy **Medium 500** at `text-quote`, gold rule, curly quotes |
+| h1 / h2 / h3, board tile titles, mobile nav | Figtree **Bold 700** |
+| Stat figures | Figtree Bold 700, `tabular-nums` |
+| Pull-quotes | Figtree **Medium 500** at `text-quote`, gold rule, curly quotes |
 | Body, UI, eyebrows | Montserrat 400 / 500 / 600 |
 
-Only **two** Gilroy cuts ship. 600 was dropped once a weight audit showed a
+Only **two** Figtree weights load. 600 was dropped once a weight audit showed a
 single mobile-menu link was the only thing using it — 23 KB for one nav item.
 Everything display-side is now 700, everything quote-side is 500, and each of
 those has a file.
@@ -114,38 +113,14 @@ Quotes get one shared register rather than a per-component improvisation,
 because "how do we mark a quote now" would otherwise be re-answered on every
 article page.
 
-Tracking is tighter than the old scale throughout: Gilroy's circular bowls leave
+Tracking is tighter than the old scale throughout: geometric sans bowls leave
 more optical space between letters than a serif's modulated stems, so the same
 nominal value reads looser.
 
-#### Rebuilding the Gilroy web fonts
-
-The installed TTFs are ~135 KB each. Subset to the Latin range and converted to
-WOFF2 they are ~23 KB — 46 KB shipped in total — and the full OpenType feature
-set (including `tnum`, which the stat figures rely on) is retained. Note the
-`--layout-features='*'`: without it, subsetting silently strips `tnum` and the
-stat figures go ragged.
-
-```bash
-pip install fonttools brotli
-UNI="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
-for w in Medium Bold; do
-  python -m fontTools.subset "$FONT_DIR/Gilroy-$w.ttf"     --unicodes="$UNI" --layout-features='*' --flavor=woff2     --output-file="src/app/fonts/Gilroy-$w.woff2"
-done
-```
-
 The weight list in `layout.tsx` is a hard contract: `font-synthesis-weight: none`
-means a weight with no matching file silently renders in the nearest one that is
-loaded, rather than failing visibly. Adding a heading weight means adding a
-`src` entry in the same commit.
-
-> **Licensing.** Gilroy is commercial software and the site owner holds a
-> licence. The two `.woff2` cuts are committed, which is safe because this
-> repository is **private** — that is storage, not distribution. Making it
-> public would redistribute them, which most foundry EULAs forbid separately
-> from the right to serve the font. See
-> [`src/app/fonts/README.md`](src/app/fonts/README.md) for what to do in that
-> case.
+means a weight that is not loaded silently renders in the nearest one that is,
+rather than failing visibly. Adding a heading weight means adding it to the
+`Figtree({ weight })` list in the same commit.
 
 ### Motif
 
@@ -356,7 +331,7 @@ It is not left as a bare character in the copy. `withHonorific()` in
 `anchored/Honorific.tsx` wraps it in `<span lang="ar">`, because the script
 changes mid-sentence and that is what WCAG 3.1.2 asks for — a screen reader
 with an Arabic voice then announces the phrase rather than handing the glyph
-to an English dictionary. Neither Gilroy nor Montserrat contains it, so it
+to an English dictionary. Neither Figtree nor Montserrat contains it, so it
 falls through to Segoe UI, Geeza Pro or Noto depending on platform; those
 render it noticeably smaller than the surrounding Latin, hence the size nudge.
 
@@ -427,11 +402,11 @@ or less on ivory and are for rules and ornament only.
 
 **The same type as everywhere else.** The page carried a serif display face
 (Cormorant Garamond) and a type scale of its own for a while. Both were
-dropped at the owner's request: it is Gilroy and Montserrat on the one scale,
+dropped at the owner's request: it is Figtree and Montserrat on the one scale,
 like every other route. Worth remembering if a second scale is ever proposed
 again — two scales mean every future heading decision has to be made twice.
 Note that `font-synthesis-weight: none` is set globally, so headings here use
-500 or 700 only; a 400 would silently render in Gilroy's 500.
+500 or 700 only; a 400 would silently render in Figtree's 500.
 
 ### The QR code
 
@@ -522,7 +497,7 @@ content models.
 
 **The language switcher** — and with it `--font-arabic`, which existed only for
 the Arabic and Urdu locales the switcher advertised. If localisation is picked
-up later, note that neither Gilroy nor Montserrat covers Arabic script, and
+up later, note that neither Figtree nor Montserrat covers Arabic script, and
 Naskh wants roughly 1.9 leading where Latin wants 1.75.
 
 The **Friday Sermon** service is deliberately still there. It is a service the

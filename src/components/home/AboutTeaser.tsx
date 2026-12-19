@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { stats } from "@/content/site";
+import { bio, stats } from "@/content/site";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
@@ -39,22 +39,13 @@ export function AboutTeaser() {
         <div>
           <Eyebrow>Get to know Imam Shuaib</Eyebrow>
           <h2 id="about-title" className="mt-5 text-h2 font-bold">
-            A global life, brought back to one classroom
+            {bio.lead}
           </h2>
 
-          <div className="mt-6 flex max-w-[35rem] flex-col gap-5 text-lead">
-            <p>
-              Imam Shuaib is an educator and community leader with a passion for
-              clear, heartfelt Islamic teaching. Born in India, raised in
-              Nigeria, and educated in America, he brings a global perspective
-              to his guidance.
-            </p>
-            <p>
-              Through personal stories and prophetic wisdom, he helps Muslims
-              &mdash; men and women, teenagers and grandparents &mdash; find
-              purpose and clarity in the life they are actually living.
-            </p>
-          </div>
+          {/* The first two sentences of his bio, 19 December. */}
+          <p className="mt-6 max-w-[35rem] text-lead">
+            {bio.sentences.slice(0, 2).join(" ")}
+          </p>
 
           <div className="mt-8">
             <TextLink href="/about">

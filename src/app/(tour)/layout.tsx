@@ -15,7 +15,7 @@ import { Container } from "@/components/ui/Container";
  * somewhere has to say plainly whose page it is — and a route back to the
  * site, which lives in the footer where it belongs.
  *
- * The type is Gilroy and Montserrat, the same as everywhere else, on the same
+ * The type is Figtree and Montserrat, the same as everywhere else, on the same
  * scale. This page carried a serif display face for a while; it was dropped at
  * the owner's request, which also removed a second type scale and the font
  * request that came with it.
