@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/about"), changeFrequency: "yearly", priority: 0.8 },
     { url: url("/services"), changeFrequency: "monthly", priority: 0.9 },
     { url: url("/aqsa"), changeFrequency: "weekly", priority: 0.9 },
+    { url: url("/umrah"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/anchored"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/donate"), changeFrequency: "yearly", priority: 0.7 },
     { url: url("/contact"), changeFrequency: "yearly", priority: 0.7 },

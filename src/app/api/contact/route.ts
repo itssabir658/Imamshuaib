@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { AL_AQSA_TOPIC, contactTopics, services, site } from "@/content/site";
+import { AL_AQSA_TOPIC, UMRAH_TOPIC, contactTopics, services, site } from "@/content/site";
 import { tour } from "@/content/tour";
+import { umrah, umrahDownloadUrl } from "@/content/umrah";
 import {
   isRetreatSubmission,
   toContactInput,
@@ -47,6 +48,7 @@ const SEND_FAILED = `We could not send that just now. Please try again in a mome
 const LABELS = new Map<string, string>([
   ...services.map((s) => [s.id, s.title] as [string, string]),
   ...contactTopics.map((t) => [t.id, t.label] as [string, string]),
+  [UMRAH_TOPIC, "'Umrah guide download"],
 ]);
 
 /**
@@ -126,6 +128,7 @@ export async function POST(request: Request) {
 
   const isRetreat = isRetreatSubmission(input.program);
   const isAlAqsa = input.program === AL_AQSA_TOPIC;
+  const isUmrah = input.program === UMRAH_TOPIC;
   const topic = LABELS.get(input.program) ?? "Something else";
   const resend = new Resend(key);
 
@@ -146,7 +149,8 @@ export async function POST(request: Request) {
   }
 
   if (input.outcome) rows.push(["Hoping to be clearer on", input.outcome]);
-  rows.push([isAlAqsa ? "Questions" : "Message", input.message || "—"]);
+  if (!isUmrah)
+    rows.push([isAlAqsa ? "Questions" : "Message", input.message || "—"]);
 
   // A literal, stable token so these can be filtered in a mail client
   // without relying on the subject line's wording — "tagged al-aqsa-tour,
@@ -173,7 +177,9 @@ export async function POST(request: Request) {
           ? `Anchored reservation — ${input.name}`
           : isAlAqsa
             ? `Al-Aqsa registration — ${input.name}`
-            : `${topic} — ${input.name}`,
+            : isUmrah
+              ? `'Umrah guide sign-up — ${input.name}`
+              : `${topic} — ${input.name}`,
       ),
       text,
       html,
@@ -228,6 +234,43 @@ export async function POST(request: Request) {
       `<p style="margin:0;color:#4a453f">With Du'as,<br>${esc(site.legalName)}<br>` +
       `imamshuaib.com | WhatsApp ${esc(site.phone)}</p>`;
 
+    // The 'Umrah guide: the same three links the thank-you screen shows,
+    // so someone who closed the tab still has them — 19 December.
+    const links = [
+      umrah.downloads.guide,
+      umrah.downloads.cardImage,
+      umrah.downloads.cardPdf,
+    ].map((d) => ({ label: d.label, url: umrahDownloadUrl(d.href) }));
+
+    const umrahLines = [
+      `Assalamu Alaikum ${firstName},`,
+      "",
+      umrah.thanks.title,
+      "",
+      ...links.map((l) => `${l.label}: ${l.url}`),
+      "",
+      umrah.thanks.help,
+      "",
+      umrah.thanks.dua,
+      "",
+      "With Du'as,",
+      site.legalName,
+      "imamshuaib.com",
+    ].join("\n");
+
+    const umrahHtml =
+      `<p style="margin:0 0 20px">Assalamu Alaikum ${esc(firstName)},</p>` +
+      `<p style="margin:0 0 24px;font-weight:700">${esc(umrah.thanks.title)}</p>` +
+      links
+        .map(
+          (l) =>
+            `<p style="margin:0 0 14px"><a href="${esc(l.url)}" style="display:inline-block;background:#1c1a17;color:#fbf8f2;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:600">${esc(l.label)}</a></p>`,
+        )
+        .join("") +
+      `<p style="margin:20px 0;color:#4a453f;font-size:14px">${esc(umrah.thanks.help)}</p>` +
+      `<p style="margin:0 0 24px;font-style:italic">${esc(umrah.thanks.dua)}</p>` +
+      `<p style="margin:0;color:#4a453f">With Du'as,<br>${esc(site.legalName)}<br>imamshuaib.com</p>`;
+
     const ack = await resend.emails.send({
       from: FROM,
       to: [input.email],
@@ -236,13 +279,19 @@ export async function POST(request: Request) {
         ? "Your Anchored reservation"
         : isAlAqsa
           ? "You’ve taken the first step toward Al-Aqsa"
-          : `Thank you for writing to ${site.name}`,
+          : isUmrah
+            ? "Your ‘Umrah Companion: guide and pocket card"
+            : `Thank you for writing to ${site.name}`,
       text: isAlAqsa
         ? alAqsaLines
-        : `${ackText}\n\n— ${site.legalName}\n${site.email}\n${site.phone}`,
+        : isUmrah
+          ? umrahLines
+          : `${ackText}\n\n— ${site.legalName}\n${site.email}\n${site.phone}`,
       html: isAlAqsa
         ? alAqsaHtml
-        : `<p style="margin:0 0 20px">${esc(ackText)}</p>` +
+        : isUmrah
+          ? umrahHtml
+          : `<p style="margin:0 0 20px">${esc(ackText)}</p>` +
           `<p style="margin:0;color:#4a453f">— ${esc(site.legalName)}<br>` +
           `${esc(site.email)}<br>${esc(site.phone)}</p>`,
     });

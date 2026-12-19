@@ -399,6 +399,9 @@ export function getService(slug: string) {
  */
 export const ANCHORED_TOPIC = "anchored-retreat";
 export const AL_AQSA_TOPIC = "al-aqsa-tour";
+/** Sign-ups on /umrah for the free 'Umrah guide. Not offered in the contact
+ *  form's topic list — the only way in is the form on that page. */
+export const UMRAH_TOPIC = "umrah-guide";
 
 export const contactTopics = [
   { id: AL_AQSA_TOPIC, label: "Journey to Al-Aqsa — tour registration" },

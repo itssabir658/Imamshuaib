@@ -1,4 +1,4 @@
-import { AL_AQSA_TOPIC, ANCHORED_TOPIC } from "@/content/site";
+import { AL_AQSA_TOPIC, ANCHORED_TOPIC, UMRAH_TOPIC } from "@/content/site";
 
 export type ContactField =
   | "name"
@@ -77,6 +77,7 @@ export function toContactInput(get: (k: string) => unknown): ContactInput {
 export function validateContact(input: ContactInput): ContactErrors {
   const isRetreat = input.program === ANCHORED_TOPIC;
   const isAlAqsa = input.program === AL_AQSA_TOPIC;
+  const isUmrah = input.program === UMRAH_TOPIC;
   const errors: ContactErrors = {};
 
   if (!input.name) errors.name = "Please tell us your name.";
@@ -89,11 +90,11 @@ export function validateContact(input: ContactInput): ContactErrors {
   // Only the general enquiry needs a message. Both registration paths ask
   // their own questions instead, and on those "Any questions?" is optional —
   // somebody registering for a tour may simply have none.
-  if (!isRetreat && !isAlAqsa && input.message.length < 10)
+  if (!isRetreat && !isAlAqsa && !isUmrah && input.message.length < 10)
     errors.message = "A sentence or two about what you need, please.";
 
   if (isAlAqsa) {
-    const digits = input.phone.replace(/D/g, "");
+    const digits = input.phone.replace(/\D/g, "");
     if (!input.phone) errors.phone = "A number we can text, please.";
     else if (digits.length < 7)
       errors.phone = "That looks too short to be a phone number.";
@@ -110,6 +111,15 @@ export function validateContact(input: ContactInput): ContactErrors {
     const children = asCount(input.children);
     if (!input.children) errors.children = "How many children? Enter 0 if none.";
     else if (children === null) errors.children = "Please enter a number.";
+  }
+
+  // The 'Umrah guide: name, email and a WhatsApp or text number, all three
+  // required — 19 December.
+  if (isUmrah) {
+    const digits = input.phone.replace(/\D/g, "");
+    if (!input.phone) errors.phone = "A WhatsApp or text number, please.";
+    else if (digits.length < 7)
+      errors.phone = "That looks too short to be a phone number.";
   }
 
   if (isRetreat) {
